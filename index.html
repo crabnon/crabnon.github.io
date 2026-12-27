@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--!
+            0   ∞   1
+             \     /
+           =( o   o )=
+             /     \
+      From zero and one, infinity.
+    -->
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Resolve the canvas color before stylesheets or deferred modules can paint.
+      function crabLighting(choice) {
+        if (!choice) {
+          let saved;
+          try {
+            saved = localStorage.getItem("crab-theme");
+          } catch {}
+          choice = ["Dawn", "Day", "Dusk", "Night"].find(
+            (name) => name.toLowerCase() === saved,
+          ) ?? "Auto";
+        }
+        const hour = new Date().getHours();
+        const scene = choice !== "Auto" ? choice.toLowerCase()
+          : hour < 5 || hour >= 20 ? "night"
+          : hour < 8 ? "dawn"
+          : hour < 17 ? "day"
+          : "dusk";
+        return { choice, scene };
+      }
+      document.documentElement.classList.toggle("night", crabLighting().scene === "night");
+    </script>
+    <style>:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.night{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
+    <link
+      rel="preload"
+      href="/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/infinity.svg" type="image/svg+xml" />
+    <title>Crab Canon</title>
+    <script type="module" crossorigin src="/assets/main-qSeZsSVP.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-BJEH0UaW.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Crab Canon home"></a>
+      <nav aria-label="Main">
+        <a href="/research/">Research</a>
+        <a href="/people/">People</a>
+        <a href="/about/">About</a>
+        <a href="https://github.com/crabnon"
+          >GitHub<span aria-hidden="true"> ↗</span></a
+        >
+        <div class="sky">
+          <button
+            id="theme"
+            aria-expanded="false"
+            aria-controls="skies"
+            aria-label="Choose lighting"
+          ></button>
+          <div id="skies" role="group" aria-label="Lighting" hidden></div>
+        </div>
+      </nav>
+    </header>
+    <main class="cover">
+  <canvas aria-hidden="true"></canvas>
+  <button id="moon" aria-label="Cycle through moon phases" hidden></button>
+  <div class="hero">
+    <button id="crab" aria-label="Play Crab Canon animation">
+      <img src="/logos/original.svg" width="404" height="300" alt="" />
+    </button>
+    <h1 class="wordmark" aria-label="Crab Canon"><span>C</span>rab <span>C</span>anon</h1>
+    <p>Research in computing.</p>
+  </div>
+</main>
+
+  </body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 131 67">
+  <style>
+    path { fill: #6656a4; }
+    @media (prefers-color-scheme: dark) { path { fill: #c3b7ff; } }
+  </style>
+  <path fill-rule="evenodd" d="M13 0H47V12H59V24H71V12H84V0H118V12H131V54H118V67H84V54H71V43H59V54H47V67H13V54H0V12H13ZM16 20V48H43V39H53V29H43V20ZM115 20H88V29H78V39H88V48H115Z"/>
+</svg>
