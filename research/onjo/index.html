@@ -10,6 +10,7 @@
     -->
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fffdf8" />
     <script>
       // Resolve the canvas color before stylesheets or deferred modules can paint.
       function crabLighting(choice) {
@@ -30,9 +31,12 @@
           : "dusk";
         return { choice, scene };
       }
-      document.documentElement.classList.toggle("night", crabLighting().scene === "night");
+      if (crabLighting().scene === "night") {
+        document.documentElement.classList.add("night");
+        document.querySelector('meta[name="theme-color"]').content = "#191b2f";
+      }
     </script>
-    <style>:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.night{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
+    <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.night{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
     <link
       rel="preload"
       href="/newsreader.woff2"
@@ -43,10 +47,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="/infinity.svg" type="image/svg+xml" />
     <title>Opacity Is Not Just Opacity · Crab Canon</title>
-    <script type="module" crossorigin src="/assets/index-CI8IDZ2i.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/main-CktAnQUW.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-rvIMpd2-.css">
-    <link rel="stylesheet" crossorigin href="/assets/index-GZXEl2f9.css">
+    <meta name="description" content="Explore how a single palette adapts to different backgrounds as alpha moves beyond opacity.">
+    <link rel="canonical" href="https://crabnon.github.io/research/onjo/">
+    <meta property="og:title" content="Opacity Is Not Just Opacity · Crab Canon">
+    <meta property="og:description" content="Explore how a single palette adapts to different backgrounds as alpha moves beyond opacity.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://crabnon.github.io/research/onjo/">
+    <meta property="og:image" content="https://crabnon.github.io/share.png">
+    <meta property="og:image:alt" content="Crab Canon above a pixel view of the Xipu campus.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Opacity Is Not Just Opacity","url":"https://arxiv.org/abs/2609.14971","author":[{"@type":"Person","name":"Chunran Zhang"},{"@type":"Person","name":"Tianrui Li"}],"subjectOf":{"@type":"WebPage","url":"https://crabnon.github.io/research/onjo/"}}</script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" crossorigin src="/assets/index-Bt-qrFb6.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/sky-B_ecTM6I.js">
+    <link rel="stylesheet" crossorigin href="/assets/sky-CZS3i1jl.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-C8M_ZtVq.css">
   </head>
   <body>
     <header>

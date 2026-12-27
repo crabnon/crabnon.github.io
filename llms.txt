@@ -1,0 +1,9 @@
+# Crab Canon
+
+> Research in computing.
+
+## Pages
+
+- [Research](https://crabnon.github.io/research.md)
+- [People](https://crabnon.github.io/people/)
+- [About](https://crabnon.github.io/about/)

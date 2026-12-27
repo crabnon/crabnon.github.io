@@ -10,6 +10,7 @@
     -->
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fffdf8" />
     <script>
       // Resolve the canvas color before stylesheets or deferred modules can paint.
       function crabLighting(choice) {
@@ -30,9 +31,12 @@
           : "dusk";
         return { choice, scene };
       }
-      document.documentElement.classList.toggle("night", crabLighting().scene === "night");
+      if (crabLighting().scene === "night") {
+        document.documentElement.classList.add("night");
+        document.querySelector('meta[name="theme-color"]').content = "#191b2f";
+      }
     </script>
-    <style>:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.night{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
+    <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.night{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
     <link
       rel="preload"
       href="/newsreader.woff2"
@@ -43,9 +47,25 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="/infinity.svg" type="image/svg+xml" />
     <title>People · Crab Canon</title>
-    <script type="module" crossorigin src="/assets/index-Defbozk7.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/main-CktAnQUW.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-rvIMpd2-.css">
+    <meta name="description" content="Meet the members of Crab Canon.">
+    <link rel="canonical" href="https://crabnon.github.io/people/">
+    <meta property="og:title" content="People · Crab Canon">
+    <meta property="og:description" content="Meet the members of Crab Canon.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://crabnon.github.io/people/">
+    <meta property="og:image" content="https://crabnon.github.io/share.png">
+    <meta property="og:image:alt" content="Crab Canon above a pixel view of the Xipu campus.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>
+  window.publicDirectory = fetch("https://auth.crabnon.workers.dev/people?avatars=inline", {
+      credentials: "omit",
+      cache: "no-store",
+    }).catch(() => null);
+</script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" crossorigin src="/assets/index-wuvr-eyM.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/sky-B_ecTM6I.js">
+    <link rel="stylesheet" crossorigin href="/assets/sky-CZS3i1jl.css">
   </head>
   <body>
     <header>
