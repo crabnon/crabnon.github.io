@@ -43,8 +43,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="/infinity.svg" type="image/svg+xml" />
     <title>About · Crab Canon</title>
-    <script type="module" crossorigin src="/assets/main-C-zH_6YU.js"></script>
+    <script type="module" crossorigin src="/assets/index-DIz95Qja.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/main-C-zH_6YU.js">
     <link rel="stylesheet" crossorigin href="/assets/main-CvQ-aV4_.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-D42vHpJd.css">
   </head>
   <body>
     <header>
@@ -68,13 +70,26 @@
       </nav>
     </header>
     <main class="wrap">
-  <section class="about">
-    <div class="sectionhead"><h1>About</h1></div>
-    <p>
-      Our research spans mathematics, information retrieval, and embodied intelligence.
-      We share our <a href="/research/">research</a> through papers, code,
-      interactive demonstrations, and machine-checked proofs.
-    </p>
+  <section class="manifest">
+    <h1>We study computation.</h1>
+    <figure>
+      <svg
+        viewBox="-310 -125 620 250"
+        role="img"
+        aria-label="Zero and one trace the same path in opposite directions."
+      >
+        <g id="track"></g>
+        <g id="traces"></g>
+        <g id="zero">
+          <path
+            fill-rule="evenodd"
+            d="M-6-12H6V-9H9V9H6V12H-6V9H-9V-9H-6Z M-3-7V7H3V-7Z"
+          />
+        </g>
+        <g id="one"><path d="M-2-12H4V7H9V12H-9V7H-2V-3H-6V-7H-2Z" /></g>
+      </svg>
+    </figure>
+    <p class="motto">From zero and one, infinity.</p>
   </section>
   <footer><span>© Crab Canon</span><a href="/">Back home ↑</a></footer>
 </main>
