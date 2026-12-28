@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://crabnon.github.io/sitemap.xml
+Sitemap: https://crabnon.org/sitemap.xml
