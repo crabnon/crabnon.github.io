@@ -1,29 +1,35 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const read = path => readFileSync(path, "utf8");
-const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
-const image = svg => `<img src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}">`;
+const read = (path) => readFileSync(path, "utf8");
+const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+const image = (svg) =>
+  `<img src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}">`;
 const font = readFileSync("newsreader.woff2").toString("base64");
 const mark = image(read("infinity.svg"));
 const crab = image(read("logos/original.svg"));
 const { profiles } = JSON.parse(read("people/directory.json"));
-const portraits = profiles.slice(0, 8).map(p => image(p.artwork));
-const paper = JSON.parse(read("research/onjo/index.html")
-  .match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-
+const portraits = profiles.slice(0, 8).map((p) => image(p.artwork));
 function orbit() {
   const dots = Array.from({ length: 168 }, (_, i) => {
-    const t = i * Math.PI / 84;
+    const t = (i * Math.PI) / 84;
     const x = Math.round(296 * Math.sin(t));
     const y = Math.round(98 * Math.sin(2 * t));
     return `<rect x="${x - 3}" y="${y - 3}" width="6" height="6"/>`;
   });
-  const glyphs = read("about/index.html").match(/<g id="zero">[\s\S]*?<g id="one">.*?<\/g>/)[0];
+  const glyphs = read("about/index.html").match(
+    /<g id="zero">[\s\S]*?<g id="one">.*?<\/g>/,
+  )[0];
   return `<svg width="720" height="280" viewBox="-360 -140 720 280">
     <defs>${glyphs}</defs>
     <g fill="#c8bfea">${dots.join("")}</g>
@@ -37,9 +43,23 @@ const cards = {
     ${portraits.join("") || crab}</section>`,
   about: `<h1>We study computation.</h1>${orbit()}<p>From zero and one, infinity.</p>`,
   research: `<h1>Research</h1><section>${crab.repeat(3)}</section>`,
-  "research/onjo": `<section>${crab.repeat(2)}</section><h1>${escape(paper.name)}</h1>
-    <p>${escape(paper.author.map(a => a.name).join(" · "))}</p>`,
 };
+
+for (const folder of readdirSync("research", { withFileTypes: true })) {
+  if (!folder.isDirectory()) continue;
+  const path = "research/" + folder.name;
+  const data = read(path + "/index.html").match(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+  );
+  if (!data) continue;
+  const paper = JSON.parse(data[1]);
+  if (paper["@type"] !== "ScholarlyArticle") continue;
+  const byline = paper.author.map((a) => a.name).join(" · ");
+  const figure =
+    folder.name === "onjo" ? `<section>${crab.repeat(2)}</section>` : "";
+  cards[path] =
+    `${figure}<h1>${escape(paper.name)}</h1><p>${escape(byline)}</p>`;
+}
 
 function document(path, content) {
   return `<!doctype html><meta charset="utf-8">
@@ -66,27 +86,42 @@ function document(path, content) {
       .research h1, .people h1 { font-size:112px }
       .onjo h1 { margin-top:22px }
       .onjo section img { width:185px; padding:38px 70px }
+      .paper main { margin:auto; max-width:1050px; text-align:center; overflow-wrap:anywhere }
+      .paper h1, .paper p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; line-height:1.1 }
+      .paper p { -webkit-line-clamp:2 }
+      .paper.onjo h1 { font-size:72px; -webkit-line-clamp:1 }
       .about main { gap:8px }
     </style>
-    <body class="${path.split("/").pop()}"><header>${mark} Crab Canon</header><main>${content}</main>`;
+    <body class="${path.startsWith("research/") ? "paper " + path.split("/").pop() : path}"><header>${mark} Crab Canon</header><main>${content}</main>`;
 }
 
 // Render only local, self-contained documents in a disposable browser profile.
-const chrome = process.platform === "darwin"
-  ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-  : "google-chrome";
+const chrome =
+  process.platform === "darwin"
+    ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    : "google-chrome";
 const temp = mkdtempSync(join(tmpdir(), "previews-"));
 try {
   const file = join(temp, "card.html");
   for (const [path, content] of Object.entries(cards)) {
     const output = resolve(path, "share.png");
     writeFileSync(file, document(path, content));
-    execFileSync(chrome, [
-      "--headless", "--disable-gpu", "--disable-background-networking", "--no-first-run",
-      `--user-data-dir=${temp}/profile`, "--force-device-scale-factor=1",
-      "--window-size=1200,630", "--virtual-time-budget=1500",
-      `--screenshot=${output}`, pathToFileURL(file).href,
-    ], { timeout: 30000, stdio: "pipe" });
+    execFileSync(
+      chrome,
+      [
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--no-first-run",
+        `--user-data-dir=${temp}/profile`,
+        "--force-device-scale-factor=1",
+        "--window-size=1200,630",
+        "--virtual-time-budget=1500",
+        `--screenshot=${output}`,
+        pathToFileURL(file).href,
+      ],
+      { timeout: 30000, stdio: "pipe" },
+    );
     const png = readFileSync(output);
     assert.equal(png.toString("ascii", 1, 4), "PNG");
     assert.equal(png.readUInt32BE(16), 1200);

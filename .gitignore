@@ -1,1 +1,5 @@
 /people/directory.json
+/people/*/index.html
+/people/share.png
+/research/**/share.png
+/about/share.png

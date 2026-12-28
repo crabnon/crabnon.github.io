@@ -4,6 +4,6 @@
 
 Chunran Zhang and Tianrui Li
 
-Explore how a single palette adapts to different backgrounds as alpha moves beyond opacity.
+Can one logo adapt to different backgrounds without a second palette? Extend the range of α and keep the same compositing equation.
 
-[Demo](https://crabnon.org/research/onjo/) · [Code](https://github.com/crabnon/onjo)
+[Demo](https://crabnon.org/research/onjo/) · [Code](https://github.com/crabnon/onjo) · [Paper](https://arxiv.org/abs/2609.14971)

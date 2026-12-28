@@ -1,6 +1,14 @@
+import { peoplePages } from "./people.mjs";
+import { dirname } from "node:path";
 import { linkAuthors } from "./authors.mjs";
 import assert from "node:assert/strict";
-import { appendFile, readFile, writeFile } from "node:fs/promises";
+import {
+  appendFile,
+  mkdir,
+  readFile,
+  writeFile,
+  readdir,
+} from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 
 const { GITHUB_OUTPUT, GITHUB_SHA: revision } = process.env;
@@ -31,20 +39,59 @@ function profile({ orcid, name, bio, links, artwork }) {
 
 assert(GITHUB_OUTPUT && revision, "Run from the Pages workflow");
 const updated = Date.now();
-const [directory, previous] = await Promise.all([
+const [live, prior] = await Promise.allSettled([
   read(source),
   read(published + "?check=" + updated, true),
 ]);
-const profiles = directory.map(profile);
+const previous = prior.status === "fulfilled" ? prior.value : null;
+if (live.status === "rejected") {
+  if (!previous) throw live.reason;
+  console.warn(
+    "::warning::Identity unavailable. Using the last published directory.",
+  );
+}
+const profiles = (
+  live.status === "fulfilled" ? live.value : previous.profiles
+).map(profile);
 const changed =
   previous?.revision !== revision ||
   !isDeepStrictEqual(profiles, previous.profiles);
 if (changed) {
-  const page = "research/onjo/index.html";
-  const html = await readFile(page, "utf8");
-  await writeFile(page, linkAuthors(html, profiles));
-  const snapshot = JSON.stringify({ revision, updated, profiles });
+  for (const dir of await readdir("research", { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const file = "research/" + dir.name + "/index.html";
+    const html = await readFile(file, "utf8");
+    if (html.includes('"ScholarlyArticle"'))
+      await writeFile(file, linkAuthors(html, profiles));
+  }
+  const pages = peoplePages(
+    await readFile("people/index.html", "utf8"),
+    profiles,
+  );
+  const urls = [];
+  for (const [path, html] of pages) {
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, html);
+    if (path !== "people/index.html")
+      urls.push(
+        "  <url><loc>https://crabnon.org/" +
+          path.replace(/index\.html$/, "") +
+          "</loc></url>",
+      );
+  }
+  const sitemap = await readFile("sitemap.xml", "utf8");
+  await writeFile(
+    "sitemap.xml",
+    sitemap.replace("</urlset>", urls.join("\n") + "\n</urlset>"),
+  );
+  const snapshot = JSON.stringify({
+    revision,
+    updated: live.status === "fulfilled" ? updated : previous.updated,
+    profiles,
+  });
   await writeFile("people/directory.json", snapshot);
 }
 await appendFile(GITHUB_OUTPUT, `changed=${changed}\n`);
-console.log(changed ? "Site or directory changed." : "Site and directory unchanged.");
+console.log(
+  changed ? "Site or directory changed." : "Site and directory unchanged.",
+);
