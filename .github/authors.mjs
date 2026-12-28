@@ -19,6 +19,7 @@ export function linkAuthors(html, profiles) {
   for (const author of article.author) {
     const member = members.get(author.sameAs);
     if (!member) continue;
+    author["@id"] = "https://crabnon.org/people/" + member.orcid + "/#person";
     author.memberOf = { "@id": "https://crabnon.org/#lab" };
     const website = member.links.find((link) => link.label === "Website");
     if (website) author.url = website.url;
