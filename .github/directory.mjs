@@ -1,5 +1,6 @@
+import { linkAuthors } from "./authors.mjs";
 import assert from "node:assert/strict";
-import { appendFile, writeFile } from "node:fs/promises";
+import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 
 const { GITHUB_OUTPUT, GITHUB_SHA: revision } = process.env;
@@ -15,8 +16,7 @@ async function read(url, initial = false) {
 }
 
 // Select public fields explicitly. Never log profiles or commit generated output.
-function profile({ id, name, bio, links, artwork }) {
-  assert(typeof id === "string" && id.length > 0);
+function profile({ orcid, name, bio, links, artwork }) {
   assert(typeof name === "string" && name.trim());
   assert(typeof bio === "string" && Array.isArray(links));
   assert(typeof artwork === "string" && artwork.startsWith("<svg"));
@@ -26,7 +26,7 @@ function profile({ id, name, bio, links, artwork }) {
     assert(link.protocol === "https:" && !link.username && !link.password);
     return { label, url };
   });
-  return { id, name, bio, links: publicLinks, artwork };
+  return { orcid, name, bio, links: publicLinks, artwork };
 }
 
 assert(GITHUB_OUTPUT && revision, "Run from the Pages workflow");
@@ -36,11 +36,13 @@ const [directory, previous] = await Promise.all([
   read(published + "?check=" + updated, true),
 ]);
 const profiles = directory.map(profile);
-assert(new Set(profiles.map((p) => p.id)).size === profiles.length);
 const changed =
   previous?.revision !== revision ||
   !isDeepStrictEqual(profiles, previous.profiles);
 if (changed) {
+  const page = "research/onjo/index.html";
+  const html = await readFile(page, "utf8");
+  await writeFile(page, linkAuthors(html, profiles));
   const snapshot = JSON.stringify({ revision, updated, profiles });
   await writeFile("people/directory.json", snapshot);
 }
