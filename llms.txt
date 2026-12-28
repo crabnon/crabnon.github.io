@@ -4,6 +4,6 @@
 
 ## Pages
 
-- [Research](https://crabnon.github.io/research.md)
-- [People](https://crabnon.github.io/people/)
-- [About](https://crabnon.github.io/about/)
+- [Research](https://crabnon.org/research.md)
+- [People](https://crabnon.org/people/)
+- [About](https://crabnon.org/about/)

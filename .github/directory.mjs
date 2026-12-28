@@ -3,8 +3,8 @@ import { appendFile, writeFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 
 const { GITHUB_OUTPUT, GITHUB_SHA: revision } = process.env;
-const source = "https://auth.crabnon.workers.dev/people?avatars=inline";
-const published = "https://crabnon.github.io/people/directory.json";
+const source = "https://auth.crabnon.org/people?avatars=inline";
+const published = "https://crabnon.org/people/directory.json";
 
 async function read(url, initial = false) {
   const response = await fetch(url, { signal: AbortSignal.timeout(15000) });

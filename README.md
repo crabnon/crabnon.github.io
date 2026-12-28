@@ -1,8 +1,8 @@
-# [Crab Canon](https://crabnon.github.io/)
+# [Crab Canon](https://crabnon.org/)
 
 Research in computing.
 
-[Research](https://crabnon.github.io/research/) · [People](https://crabnon.github.io/people/) · [About](https://crabnon.github.io/about/)
+[Research](https://crabnon.org/research/) · [People](https://crabnon.org/people/) · [About](https://crabnon.org/about/)
 
 ---
 
