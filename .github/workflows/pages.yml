@@ -28,6 +28,8 @@ jobs:
       - run: node --test .github/authors.test.mjs
       - id: directory
         run: node .github/directory.mjs
+      - if: steps.directory.outputs.changed == 'true'
+        run: node .github/previews.mjs
       - if: github.ref == 'refs/heads/main' && steps.directory.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
