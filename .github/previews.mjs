@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { illustrations } from "./illustrations.mjs";
 import { execFileSync } from "node:child_process";
 import {
+  copyFileSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -46,11 +47,20 @@ const cards = {
   research: `<h1>Research</h1><section>${crab.repeat(3)}</section>`,
 };
 
+const redirects = new Map();
 const figures = illustrations(read("research/index.html"));
 for (const folder of readdirSync("research", { withFileTypes: true })) {
   if (!folder.isDirectory()) continue;
   const path = "research/" + folder.name;
-  const data = read(path + "/index.html").match(
+  const html = read(path + "/index.html");
+  const redirect = html.match(
+    /<meta http-equiv="refresh" content="0;url=\/(research\/[a-z0-9-]+)\/">/,
+  );
+  if (redirect) {
+    redirects.set(path, redirect[1]);
+    continue;
+  }
+  const data = html.match(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
   );
   if (!data) continue;
@@ -133,6 +143,11 @@ try {
     assert.equal(png.toString("ascii", 1, 4), "PNG");
     assert.equal(png.readUInt32BE(16), 1200);
     assert.equal(png.readUInt32BE(20), 630);
+  }
+  // Previously shared links may still request the original image.
+  for (const [from, to] of redirects) {
+    assert(Object.hasOwn(cards, to), "Missing preview for " + to);
+    copyFileSync(join(to, "share.png"), join(from, "share.png"));
   }
 } finally {
   rmSync(temp, { recursive: true, force: true });
