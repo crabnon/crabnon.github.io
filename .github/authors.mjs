@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { inlineProfiles, json } from "./people.mjs";
 
 // Only Identity's verified field establishes membership. Never match profile links or names.
 export function linkAuthors(html, profiles) {
@@ -16,17 +17,26 @@ export function linkAuthors(html, profiles) {
   assert(match, "Missing article metadata");
   const article = JSON.parse(match[1]);
   assert.equal(article["@type"], "ScholarlyArticle");
+  const contributors = new Set();
   for (const author of article.author) {
     const member = members.get(author.sameAs);
     if (!member) continue;
-    author["@id"] = "https://crabnon.org/people/" + member.orcid + "/#person";
+    contributors.add(member);
+    const path = "/people/" + member.orcid + "/";
+    author["@id"] = "https://crabnon.org" + path + "#person";
+    html = html.replaceAll(
+      `class="author external" href="${author.sameAs}"`,
+      `class="author" href="${path}"`,
+    );
     author.memberOf = { "@id": "https://crabnon.org/#lab" };
     const website = member.links.find((link) => link.label === "Website");
     if (website) author.url = website.url;
   }
-  const data = JSON.stringify(article).replaceAll("<", "\\u003c");
+  // A paper needs only its own authors, even if the directory grows.
   return html.replace(
     tag,
-    () => `<script type="application/ld+json">${data}</script>`,
+    () =>
+      `<script type="application/ld+json">${json(article)}</script>` +
+      inlineProfiles([...contributors]),
   );
 }

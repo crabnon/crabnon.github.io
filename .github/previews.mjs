@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { illustrations } from "./illustrations.mjs";
 import { execFileSync } from "node:child_process";
 import {
   mkdtempSync,
@@ -13,8 +14,8 @@ import { pathToFileURL } from "node:url";
 
 const read = (path) => readFileSync(path, "utf8");
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
-const image = (svg) =>
-  `<img src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}">`;
+const image = (data, type = "image/svg+xml") =>
+  `<img src="data:${type};base64,${Buffer.from(data).toString("base64")}">`;
 const font = readFileSync("newsreader.woff2").toString("base64");
 const mark = image(read("infinity.svg"));
 const crab = image(read("logos/original.svg"));
@@ -45,6 +46,7 @@ const cards = {
   research: `<h1>Research</h1><section>${crab.repeat(3)}</section>`,
 };
 
+const figures = illustrations(read("research/index.html"));
 for (const folder of readdirSync("research", { withFileTypes: true })) {
   if (!folder.isDirectory()) continue;
   const path = "research/" + folder.name;
@@ -54,11 +56,13 @@ for (const folder of readdirSync("research", { withFileTypes: true })) {
   if (!data) continue;
   const paper = JSON.parse(data[1]);
   if (paper["@type"] !== "ScholarlyArticle") continue;
-  const byline = paper.author.map((a) => a.name).join(" · ");
-  const figure =
-    folder.name === "onjo" ? `<section>${crab.repeat(2)}</section>` : "";
+  const byline = paper.author.map((a) => a.name).join("\u00a0· ");
+  const images = figures.get(folder.name);
+  const figure = images
+    ? `<section>${images.map(({ path, type }) => image(readFileSync(path), type)).join("")}</section>`
+    : "";
   cards[path] =
-    `${figure}<h1>${escape(paper.name)}</h1><p>${escape(byline)}</p>`;
+    `${figure}<h1 style="--letters:${paper.name.length}">${escape(paper.name)}</h1><p>${escape(byline)}</p>`;
 }
 
 function document(path, content) {
@@ -78,21 +82,24 @@ function document(path, content) {
       .people section { gap:14px }
       .research { background:#191b30; color:#fff7ea }
       .research header img { filter:brightness(2.3) }
-      .research section, .onjo section { border-radius:22px; overflow:hidden }
-      section img { width:216px; padding:56px }
-      .research section img, .onjo section img { background:#eee }
+      .research section, .paper section { border-radius:22px; overflow:hidden }
+      .research section img { width:216px; padding:56px }
+      .research section img, .paper section img:first-child:not(:only-child) { background:#eee }
       .research section img:nth-child(2) { background:#bcb2ed }
-      .research section img:last-child, .onjo section img:last-child { background:#181818 }
+      .research section img:last-child, .paper section img + img { background:#181818 }
       .research h1, .people h1 { font-size:112px }
-      .onjo h1 { margin-top:22px }
-      .onjo section img { width:185px; padding:38px 70px }
-      .paper main { margin:auto; max-width:1050px; text-align:center; overflow-wrap:anywhere }
-      .paper h1, .paper p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; line-height:1.1 }
+      .paper main { --measure:1050px; gap:16px; margin:auto; max-width:var(--measure); text-align:center; overflow-wrap:anywhere }
+      .paper section { container-type:size; width:650px; flex:0 1 214px }
+      .paper section img { min-width:0; width:100%; height:100%; box-sizing:border-box; object-fit:contain }
+      .paper section img:not(:only-child) { padding-block:18cqh }
+      .paper h1, .paper p { flex:none; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; line-height:1.1; text-wrap:balance }
+      /* Aim for two lines at an average glyph width of 0.45em. */
+      .paper h1 { font-size:clamp(48px, 2 * var(--measure) / (.45 * var(--letters)), 72px) }
+      .paper section + h1 { margin-top:16px }
       .paper p { -webkit-line-clamp:2 }
-      .paper.onjo h1 { font-size:72px; -webkit-line-clamp:1 }
       .about main { gap:8px }
     </style>
-    <body class="${path.startsWith("research/") ? "paper " + path.split("/").pop() : path}"><header>${mark} Crab Canon</header><main>${content}</main>`;
+    <body class="${path.startsWith("research/") ? "paper" : path}"><header>${mark} Crab Canon</header><main>${content}</main>`;
 }
 
 // Render only local, self-contained documents in a disposable browser profile.
