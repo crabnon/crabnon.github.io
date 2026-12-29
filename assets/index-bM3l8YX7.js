@@ -1,4 +1,5 @@
-import"./sky-DEzsZMm0.js";import{i}from"./access-BBJnrzG1.js";import{r}from"./card-Rnn-bz7j.js";import{a}from"./directory-CTYXV2dv.js";async function t(){let t=document.querySelectorAll(`.credit a.author`);if(!t.length)return;let e=await a();if(e)for(let a of t){let t=e.profiles.find(i=>i.orcid&&`https://orcid.org/`+i.orcid===a.href);if(!t)continue;let n=i(a.textContent,()=>r(t));n.className=`author`,n.setAttribute(`aria-haspopup`,`dialog`),a.replaceWith(n)}}var e=document.querySelector(`button.cite`);if(e&&e.nextElementSibling instanceof HTMLElement){let i=e.nextElementSibling,r;e.hidden=!1,e.onclick=async()=>{clearTimeout(r);try{await navigator.clipboard.writeText(i.textContent),i.hidden=!0,e.textContent=`Copied ✓`,e.setAttribute(`aria-label`,`Copied BibTeX`),r=window.setTimeout(()=>{e.textContent=`Cite`,e.setAttribute(`aria-label`,`Copy BibTeX`)},1800)}catch{i.hidden=!i.hidden,i.hidden||(i.focus(),window.getSelection()?.selectAllChildren(i))}}}(function({title:i,question:r,markup:a,styles:e,script:n}){t(),i&&(document.querySelector(`.heading h1`).textContent=i),r&&(document.querySelector(`.heading .intro`).textContent=r);let o=document.querySelector(`iframe[data-demo]`);o.title=`${document.querySelector(`.heading h1`).textContent.trim()} · Interactive figure`;let s=document.documentElement,c=()=>s.classList.contains(`night`)?`dark`:`light`,l=()=>o.contentWindow?.postMessage({type:`demo:theme`,theme:c()},`*`),u=document.querySelector(`[data-demo-status]`),d=setTimeout(()=>{o.hasAttribute(`data-ready`)||(u.textContent=`The figure could not load. Reload the page to try again.`,o.hidden=!0,o.removeAttribute(`aria-busy`))},1e4);window.addEventListener(`message`,({source:i,data:r})=>{if(i!==o.contentWindow||r?.type!==`demo:height`||!Number.isFinite(r.height))return;clearTimeout(d);let a=String(Math.max(120,Math.min(4096,Math.ceil(r.height))));o.height!==a&&(o.height=a),o.hidden=!1,o.dataset.ready=``,o.removeAttribute(`aria-busy`),u.textContent=``}),new MutationObserver(l).observe(s,{attributes:!0,attributeFilter:[`class`]}),o.onload=l,o.srcdoc=`<!doctype html><html lang="en" data-theme="${c()}"><head>
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/directory-z74BsbtB.js","assets/access-CzGNkOTY.js"])))=>i.map(i=>d[i]);
+import{n,t}from"./sky-DRGpLZee.js";import{i,r}from"./card-DqX09TTu.js";async function e(){let t=document.getElementById(`profiles`);if(t)return JSON.parse(t.textContent);let{publishedDirectory:i}=await n(async()=>{let{publishedDirectory:n}=await import(`./directory-z74BsbtB.js`).then(n=>n.r);return{publishedDirectory:n}},__vite__mapDeps([0,1]));return(await i())?.profiles??[]}async function a(){let n=document.querySelectorAll(`.credit a.author`);if(!n.length)return;let t=await e();for(let e of n){let n=e.getAttribute(`href`),a=t.find(({orcid:t})=>t&&(n===i(t)||n===`https://orcid.org/`+t));a&&(e.classList.remove(`external`),r(e,a))}}var o=document.querySelector(`button.cite`),s=document.querySelector(`.credit code`);if(o&&s){let n,t=()=>{o.dataset.icon=`copy`,o.textContent=`Cite`};o.hidden=!1,o.onclick=async()=>{clearTimeout(n);try{await navigator.clipboard.writeText(s.textContent),s.hidden=!0,o.dataset.icon=`check`,o.textContent=`Copied`,n=window.setTimeout(t,1800)}catch{t(),s.hidden=!s.hidden,s.hidden||(s.focus(),window.getSelection()?.selectAllChildren(s))}}}(function({markup:n,styles:i,script:r}){a();let e=document.querySelector(`iframe[data-demo]`);e.title=`${document.querySelector(`.heading h1`).textContent.trim()} · Interactive figure`;let o=document.documentElement,s=()=>o.classList.contains(`night`)?`dark`:`light`,c=()=>e.contentWindow?.postMessage({type:`demo:theme`,theme:s()},`*`),l=document.querySelector(`[data-demo-status]`),u=setTimeout(()=>{e.hasAttribute(`data-ready`)||(l.textContent=`The figure could not load. Reload the page to try again.`,e.hidden=!0,e.removeAttribute(`aria-busy`))},1e4);window.addEventListener(`message`,({source:n,data:i})=>{if(n!==e.contentWindow)return;if(i?.type===`demo:interact`)return t();if(i?.type!==`demo:height`||!Number.isFinite(i.height))return;clearTimeout(u);let r=String(Math.max(120,Math.min(4096,Math.ceil(i.height))));e.height!==r&&(e.height=r),e.hidden=!1,e.dataset.ready=``,e.removeAttribute(`aria-busy`),l.textContent=``}),new MutationObserver(c).observe(o,{attributes:!0,attributeFilter:[`class`]}),e.onload=c,e.srcdoc=`<!doctype html><html lang="en" data-theme="${s()}"><head>
     <meta charset="utf-8">
     <title>Interactive figure</title>
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src ${location.origin}/newsreader.woff2; img-src data:; base-uri 'none'; form-action 'none'">
@@ -33,7 +34,8 @@ import"./sky-DEzsZMm0.js";import{i}from"./access-BBJnrzG1.js";import{r}from"./ca
   box-sizing: border-box;
 }
 body {
-  margin: 0;
+  width: min(1080px, 88%);
+  margin: 0 auto;
   display: flow-root;
 }
 p,
@@ -57,13 +59,18 @@ input[type="range"] {
   touch-action: pan-y;
 }
 
-${e}</style>
-    </head><body>${a}<script>${n}<\/script><script>(() => {
+${i}</style>
+    </head><body>${n}<script>${r}<\/script><script>(() => {
   window.addEventListener("message", ({ source, data }) => {
     if (source !== parent || data?.type !== "demo:theme") return;
     if (data.theme === "light" || data.theme === "dark")
       document.documentElement.dataset.theme = data.theme;
   });
+  // Pointer and focus events stop at the frame boundary.
+  const interact = () => parent.postMessage({ type: "demo:interact" }, "*");
+  window.addEventListener("pointerdown", interact, true);
+  window.addEventListener("focus", interact);
+
   const report = () =>
     parent.postMessage(
       {
@@ -84,7 +91,22 @@ ${e}</style>
           <button data-example="reverse" aria-pressed="false">Reverse</button>
           <button data-example="loss" aria-pressed="false">Contrast loss</button>
         </div>
-        <button id="reset">↺ Reset</button>
+        <button id="reset" aria-label="Reset" title="Reset">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" />
+          </svg>
+          <span>Reset</span>
+        </button>
       </div>
       <noscript>Enable JavaScript to compare the two backgrounds.</noscript>
       <div id="canvases"></div>
@@ -108,38 +130,26 @@ ${e}</style>
       </template>
       <template id="panel">
         <section>
-          <label>
-            Background
-            <input type="color" />
-            <span></span>
-          </label>
+          <div class="columns" aria-hidden="true">
+            <span>Original · α = 1</span>
+            <span class="factor"></span>
+          </div>
           <div class="pair">
-            <figure>
-              <figcaption>
-                <span>Original · α = 1</span>
-                <b></b>
-              </figcaption>
+            <figure aria-label="Original body contrast">
+              <figcaption><b></b></figcaption>
             </figure>
-            <figure>
-              <figcaption>
-                <span class="factor"></span>
-                <b></b>
-              </figcaption>
+            <figure aria-label="Adjusted body contrast">
+              <figcaption><b></b></figcaption>
             </figure>
           </div>
         </section>
       </template>
       <div class="adjust">
-        <label class="source">
-          <span class="body-label">Body color</span>
-          <input type="color" id="source" />
-          <span></span>
-        </label>
         <div class="slider">
           <div class="alpha-head">
             <label for="alpha">Alpha</label>
-            <button id="flip">⇄ Flip sign</button>
             <output id="value" for="alpha"></output>
+            <button id="flip">Flip sign</button>
           </div>
           <input id="alpha" type="range" min="-2.5" max="2.5" step="0.01" />
           <div class="ticks" role="group" aria-label="Set alpha">
@@ -150,6 +160,23 @@ ${e}</style>
             <button data-alpha="2.5">2.5</button>
           </div>
         </div>
+        <div class="colors">
+          <label>
+            Body
+            <input type="color" id="source" />
+            <span></span>
+          </label>
+          <label>
+            Background 1
+            <input type="color" />
+            <span></span>
+          </label>
+          <label>
+            Background 2
+            <input type="color" />
+            <span></span>
+          </label>
+        </div>
       </div>
       <div class="outcome" aria-live="polite">
         <p id="note"></p>
@@ -157,15 +184,43 @@ ${e}</style>
       </div>
       <details id="method">
         <summary>How it works</summary>
+        <p class="lesson">
+          At α = 0, the logo blends into the background. At 1, you see its original colors. Go past
+          1 to amplify the difference, or try −1 to reverse it.
+        </p>
+        <div
+          class="equation"
+          role="math"
+          aria-label="Raw color equals background plus alpha times the difference between source and background"
+        >
+          <i>C</i>
+          <sub>raw</sub>
+          =
+          <i>C</i>
+          <sub>b</sub>
+          + α (
+          <i>C</i>
+          <sub>s</sub>
+          −
+          <i>C</i>
+          <sub>b</sub>
+          )
+        </div>
         <div class="scale-head">
-          <span>Drag to see how the body color changes.</span>
+          <span>Drag either strip.</span>
           <output id="probe-value" for="probe"></output>
         </div>
         <div class="ribbons">
           <div class="axis" aria-hidden="true">
             <span>−2.5</span>
-            <span>0 · Background</span>
-            <span>1 · Source</span>
+            <span>
+              0
+              <span>· Background</span>
+            </span>
+            <span>
+              1
+              <span>· Source</span>
+            </span>
             <span>2.5</span>
           </div>
           <div class="track"><span></span></div>
@@ -198,27 +253,11 @@ ${e}</style>
             </mfrac>
           </math>
           <span>
-            We compare the crab body and its background using relative luminance after clipping in
-            linear RGB.
+            We compare the body and its background after clipping in linear RGB. The examples use
+            3∶1 as a reference.
           </span>
         </div>
       </details>
-      <div class="reading">
-        <div>
-          <h2>One palette across backgrounds</h2>
-          <p>
-            Change either background. With one palette and a fixed α, the logo can get darker on one
-            background and lighter on another.
-          </p>
-        </div>
-        <div>
-          <h2>Same arithmetic, wider range</h2>
-          <p>
-            The blend stays the same. Move α past one to amplify the color difference, or try −1 to
-            reverse it.
-          </p>
-        </div>
-      </div>
     </main>
 `,styles:`:root {
   color-scheme: light dark;
@@ -245,9 +284,9 @@ ${e}</style>
 * {
   box-sizing: border-box;
 }
-body {
+body:has(> header) {
   display: flow-root;
-  width: min(1080px, 90%);
+  width: min(1080px, 88%);
   margin: auto;
 }
 .bar,
@@ -257,8 +296,9 @@ strong,
 .toolbar div,
 label,
 .adjust,
-.pair,
-figcaption,
+.colors,
+.alpha-head,
+#reset,
 .ticks {
   display: flex;
   align-items: center;
@@ -266,7 +306,7 @@ figcaption,
 .bar,
 .toolbar,
 .ticks,
-.alpha-head {
+.colors {
   justify-content: space-between;
 }
 .bar {
@@ -355,141 +395,135 @@ button {
 }
 .toolbar {
   margin-bottom: 14px;
-  font-size: 14px;
-}
-.toolbar div {
-  gap: 6px;
-}
-.toolbar div button {
-  min-height: 44px;
-  border-radius: 30px;
-  border-block: 3px solid transparent;
-  background-clip: padding-box;
-  padding: 4px 15px;
-}
-.toolbar div button[aria-pressed="true"] {
-  color: var(--paper);
-  background-color: var(--ink);
-}
-#reset {
-  min-height: 44px;
-  min-width: 44px;
-  text-align: right;
-  color: var(--quiet);
-}
-#canvases {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-section {
-  padding: 13px 24px 26px;
-  border-radius: 12px;
-}
-label {
-  gap: 9px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
-label:has(input) {
+.toolbar div {
+  gap: 4px;
+}
+.toolbar button,
+#flip {
   min-height: 44px;
 }
-label span,
+.toolbar div button {
+  color: var(--quiet);
+  border-radius: 22px;
+  border-block: 4px solid transparent;
+  background-clip: padding-box;
+  padding-inline: 14px;
+}
+.toolbar div button[aria-pressed="true"] {
+  background-color: var(--soft);
+  color: var(--action);
+}
+#reset {
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  color: var(--quiet);
+}
+#canvases,
+.columns,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+}
+#canvases {
+  gap: 12px;
+}
+.columns {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.pair {
+  padding: 30px 0 22px;
+  border-radius: 12px;
+}
+figure {
+  margin: 0;
+}
+figure svg {
+  display: block;
+  width: 62%;
+  max-width: 157px;
+  margin: auto;
+}
+figcaption {
+  margin-top: 16px;
+}
 b,
 output {
   font:
-    14px/1.4 ui-monospace,
+    500 18px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+}
+.adjust {
+  gap: 6%;
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.colors {
+  padding-left: 6%;
+  border-left: 1px solid var(--line);
+  display: grid;
+  gap: 2px;
+}
+.colors label {
+  display: grid;
+  grid-template-columns: 1fr 44px auto;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+}
+.colors span {
+  color: var(--quiet);
+  font:
+    13px ui-monospace,
     Menlo,
     monospace;
 }
 input[type="color"] {
   appearance: none;
-  padding: 0;
-  width: 26px;
-  height: 26px;
-  border: 1px solid currentColor;
+  margin: 0;
+  padding: 8px;
+  width: 44px;
+  height: 44px;
+  border: none;
   background: transparent;
   border-radius: 50%;
-  overflow: hidden;
-  color: inherit;
 }
 input::-webkit-color-swatch-wrapper {
-  padding: 3px;
+  padding: 0;
 }
 input::-webkit-color-swatch {
-  border: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
   border-radius: 50%;
 }
 input::-moz-color-swatch {
-  border: 3px solid transparent;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
   border-radius: 50%;
-}
-section input {
-  margin-left: auto;
-}
-.pair {
-  margin-top: 13px;
-}
-figure {
-  margin: 0;
-  width: 50%;
-  text-align: center;
-}
-svg {
-  display: block;
-  width: 70%;
-  margin: auto;
-  max-width: 157px;
-  fill: currentColor;
-}
-figcaption {
-  justify-content: center;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 18px;
-  font-size: 13px;
-}
-.adjust {
-  gap: 6%;
-  margin: 18px 0 0;
-  align-items: center;
-}
-.source {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  padding-right: 6%;
-  border-right: 1px solid var(--line);
-}
-.source input {
-  margin-left: 0;
-  width: 30px;
-  height: 30px;
-  grid-column: 1;
 }
 .slider {
   flex: 1;
   min-width: 0;
 }
-output {
-  font-size: 18px;
-  min-width: 9ch;
-  text-align: right;
-}
 .alpha-head {
-  display: flex;
-  align-items: center;
+  gap: 12px;
 }
 #flip {
   margin-left: auto;
-  padding: 0 12px;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  min-height: 44px;
+  padding: 0 14px;
+  border-block: 5px solid transparent;
   background: var(--soft);
   background-clip: padding-box;
   color: var(--action);
   border-radius: 22px;
-  font-size: 13px;
+  font-size: 14px;
 }
 #flip:disabled {
   opacity: 0.5;
@@ -518,18 +552,10 @@ input[type="range"] {
 .ticks button:last-child {
   text-align: right;
 }
-.ticks button:nth-child(2),
-.ticks button:nth-child(3),
-.ticks button:nth-child(4) {
+.ticks button:not(:first-child, :last-child) {
   position: absolute;
-  left: 50%;
+  left: var(--position);
   transform: translateX(-50%);
-}
-.ticks button:nth-child(2) {
-  left: calc(30% + 3px);
-}
-.ticks button:nth-child(4) {
-  left: calc(70% - 3px);
 }
 #direction {
   margin: 3px 0 0;
@@ -574,39 +600,28 @@ math {
   color: var(--quiet);
   font-size: 15px;
 }
-figcaption b {
-  font-size: 19px;
-  font-weight: 500;
-}
-.source span {
-  font-size: 15px;
-}
-.source .body-label {
-  grid-column: 1 / -1;
-  font: inherit;
-}
 .outcome {
-  margin: 10px 0 26px;
+  container-type: inline-size;
+  margin: 24px 0;
 }
-.reading {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6%;
-  margin: 38px 0;
+/* Keep the controls below the result still as either sentence wraps. */
+@container (width < 26rem) {
+  #note,
+  #direction {
+    min-height: 2lh;
+  }
+  #note {
+    align-content: end;
+  }
 }
-.reading h2 {
-  margin: 0 0 10px;
-  font:
-    normal clamp(25px, 2.3vw, 31px) / 1.15 Newsreader,
-    Georgia,
-    serif;
-  letter-spacing: -0.02em;
-}
-.reading p {
-  margin: 0;
+.lesson {
   color: var(--quiet);
-  line-height: 1.6;
+  max-width: 72ch;
   text-wrap: pretty;
+  margin: 0 0 20px;
+}
+.equation {
+  display: none;
 }
 .credit {
   display: flex;
@@ -642,18 +657,17 @@ figcaption b {
   math {
     font-size: 22px;
   }
-  section {
-    padding: 9px 12px 18px;
+  .pair {
+    padding: 22px 0 16px;
   }
   figcaption {
-    font-size: 12px;
     margin-top: 12px;
   }
   .adjust {
     gap: 5%;
   }
-  .source {
-    padding-right: 5%;
+  .colors {
+    padding-left: 5%;
   }
 }
 @media (max-width: 700px) {
@@ -665,101 +679,119 @@ figcaption b {
     gap: 16px;
   }
   h1 {
-    font-size: clamp(26px, 8.2vw, 42px);
+    font-size: clamp(25px, 8vw, 42px);
   }
   .intro {
     font-size: 15px;
-    line-height: 1.35;
+    line-height: 1.4;
     text-wrap: balance;
   }
   .heading {
-    margin: 18px 0 10px;
-    gap: 13px;
+    margin: 22px 0 8px;
     padding-bottom: 12px;
   }
   .formula {
-    justify-content: space-between;
-    gap: 4px;
-  }
-  math {
-    font-size: clamp(17px, 5vw, 22px);
-  }
-  .formula span {
-    font-size: clamp(11px, 3.2vw, 12px);
+    display: none;
   }
   .toolbar {
-    margin-bottom: 10px;
-    font-size: clamp(12px, 3.2vw, 14px);
+    margin-bottom: 6px;
+    font-size: clamp(13px, 3.6vw, 15px);
   }
   .toolbar div {
     gap: 0;
   }
   .toolbar div button {
-    padding: 5px 1.8vw;
-    border-block-width: 4px;
+    padding-inline: clamp(6px, 2.4vw, 14px);
+  }
+  #reset {
+    margin-right: -10px;
+  }
+  #reset span {
+    display: none;
   }
   #canvases {
-    grid-template-columns: 1fr;
-    gap: 9px;
+    gap: 8px;
   }
-  section {
-    padding: 0 12px 12px;
+  .columns {
+    font-size: 13px;
+    margin-bottom: 7px;
   }
   .pair {
-    margin-top: 0;
-  }
-  svg {
-    width: min(22vw, 104px);
+    padding: 16px 0 12px;
   }
   figcaption {
     margin-top: 8px;
-    gap: 1px;
-    font-size: 11px;
   }
-  figcaption b {
-    font-size: 15px;
-  }
-  label,
-  label span,
-  .source span {
-    font-size: 13px;
+  b {
+    font-size: 16px;
   }
   .adjust {
-    margin-top: 4px;
     display: block;
+    margin-top: 8px;
   }
-  .source {
-    display: flex;
+  .colors {
+    grid-template-columns: repeat(3, auto);
     border: none;
     padding: 0;
-    margin-bottom: 0;
+    margin: 10px 0 0;
   }
-  .source input {
-    margin-left: auto;
-    width: 26px;
-    height: 26px;
+  .colors label {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-size: clamp(12px, 3.5vw, 14px);
+    min-width: 25vw;
+  }
+  .colors span {
+    font-size: clamp(12px, 3vw, 13px);
   }
   #note {
     font-size: 19px;
   }
-  .reading {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    margin: 26px 0;
-  }
-  .reading p {
+  .lesson {
     font-size: 15px;
+  }
+  .equation {
+    display: block;
+    font:
+      clamp(20px, 5.6vw, 23px) Georgia,
+      serif;
+    margin: 0 0 20px;
   }
   .credit span {
     text-wrap: balance;
   }
   .outcome {
-    margin: 6px 0 20px;
+    margin: 14px 0;
+  }
+}
+
+@media (max-width: 559px) {
+  #canvases {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  section + section .columns {
+    display: none;
+  }
+  .pair {
+    border-radius: 12px 12px 0 0;
+  }
+  section + section .pair {
+    border-radius: 0 0 12px 12px;
+  }
+  figure svg {
+    width: min(24vw, 115px);
+  }
+}
+@media (max-width: 360px) {
+  .pair {
+    padding: 12px 0 10px;
   }
 }
 
 #method {
-  border-block: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 #method[open] {
   padding-bottom: 22px;
@@ -796,24 +828,25 @@ figcaption b {
 }
 #probe-value {
   color: var(--ink);
+  white-space: nowrap;
 }
 .axis {
   position: absolute;
   inset: -26px 0 auto;
   font-size: 13px;
 }
-.axis span {
+.axis > span {
   position: absolute;
 }
-.axis span:nth-child(2) {
+.axis > span:nth-child(2) {
   left: 50%;
   transform: translateX(-50%);
 }
-.axis span:nth-child(3) {
+.axis > span:nth-child(3) {
   left: 70%;
   transform: translateX(-50%);
 }
-.axis span:last-child {
+.axis > span:last-child {
   right: 0;
 }
 .ribbons {
@@ -880,10 +913,10 @@ figcaption b {
     gap: 12px;
   }
   .axis {
-    font-size: 11px;
+    font-size: 13px;
   }
-  .axis span:nth-child(2) {
-    transform: translateX(-85%);
+  .axis span span {
+    display: none;
   }
   .track span {
     font-size: 12px;
@@ -901,6 +934,18 @@ figcaption b {
   vertical-align: -0.04em;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+}
+
+@media (forced-colors: active) {
+  .pair,
+  .swatch,
+  .track {
+    forced-color-adjust: none;
+  }
+  .toolbar button[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 `,script:`// Decode a six-digit sRGB hex color to three linear-light components.
 function decode(hex) {
@@ -946,20 +991,30 @@ const examples = {
   reverse: { colors: ["#e56b4f", "#b08a96", "#beaa80"], alpha: -1 },
   loss: { colors: ["#0000cf", "#ffff00", "#171722"], alpha: 1.4 },
 };
-const source = document.querySelector("#source");
+const colors = Array.from(document.querySelectorAll('input[type="color"]'));
+const [source, ...backgrounds] = colors;
 const alpha = document.querySelector("#alpha");
 const options = document.querySelectorAll("[data-example]");
-const panels = [0, 1].map((index) => {
+const mark = document.querySelector("#mark").content;
+const [, ...accents] = Array.from(mark.querySelectorAll("path"), (path) =>
+  decode(path.getAttribute("fill")),
+);
+const panels = backgrounds.map((background, index) => {
   const panel = document.querySelector("#panel").content.firstElementChild.cloneNode(true);
-  panel.setAttribute("aria-label", "Comparison " + (index + 1));
-  const background = panel.querySelector("input");
-  background.setAttribute("aria-label", "Background " + (index + 1));
-  for (const figure of panel.querySelectorAll("figure")) {
-    figure.prepend(document.querySelector("#mark").content.cloneNode(true));
-  }
-  const shapes = panel.querySelectorAll("svg");
+  const label = "Background " + (index + 1);
+  panel.setAttribute("aria-label", label);
+  const figures = Array.from(panel.querySelectorAll("figure"), (figure) => {
+    figure.prepend(mark.cloneNode(true));
+    return { paths: figure.querySelectorAll("path"), ratio: figure.querySelector("b") };
+  });
   document.querySelector("#canvases").append(panel);
-  return { panel, background, shapes, ratios: panel.querySelectorAll("b") };
+  return {
+    background,
+    label,
+    figures,
+    pair: panel.querySelector(".pair"),
+    factor: panel.querySelector(".factor"),
+  };
 });
 
 const method = document.querySelector("#method");
@@ -967,6 +1022,7 @@ const probe = document.querySelector("#probe");
 const tracks = document.querySelectorAll(".track");
 const min = Number(alpha.min);
 const max = Number(alpha.max);
+const position = (value) => (100 * (value - min)) / (max - min) + "%";
 const steps = Math.round((max - min) / Number(alpha.step));
 probe.min = alpha.min;
 probe.max = alpha.max;
@@ -978,7 +1034,7 @@ method.ontoggle = render;
 
 function drawScales(ink, a) {
   document.querySelector("#probe-value").textContent = "α = " + a.toFixed(2);
-  method.style.setProperty("--position", (100 * (a - min)) / (max - min) + "%");
+  method.style.setProperty("--position", position(a));
   panels.forEach(({ background }, i) => {
     const bg = decode(background.value);
     const track = tracks[i];
@@ -1003,43 +1059,39 @@ function drawScales(ink, a) {
 }
 
 function swatch(index) {
-  const input = panels[index].background;
+  const { background, label } = panels[index];
   const dot = document.createElement("span");
   dot.className = "swatch";
-  dot.style.backgroundColor = input.value;
-  dot.title = input.value.toUpperCase();
+  dot.style.backgroundColor = background.value;
+  dot.title = background.value.toUpperCase();
   dot.setAttribute("role", "img");
-  dot.setAttribute("aria-label", input.getAttribute("aria-label") + ", " + dot.title);
+  dot.setAttribute("aria-label", label + ", " + dot.title);
   return dot;
 }
 
-function renderPanel({ panel, background, shapes, ratios }, ink, a) {
+function renderPanel({ background, pair, factor, figures }, original, a) {
   const canvas = decode(background.value);
-  panel.style.background = background.value;
-  panel.style.color =
+  pair.style.background = background.value;
+  pair.style.color =
     contrast([0, 0, 0], canvas) > contrast([1, 1, 1], canvas) ? "#000000" : "#ffffff";
-  panel.querySelector(".factor").textContent = "Adjusted · α = " + a.toFixed(2);
-  const output = composite(ink, canvas, a);
-  const values = [ink, output].map((color, i) => {
-    shapes[i].querySelectorAll("path").forEach((path, j) => {
-      let fill = color;
-      if (j !== 0) {
-        const original = decode(path.getAttribute("fill"));
-        fill = i === 0 ? original : composite(original, canvas, a);
-      }
-      path.style.fill = "rgb(" + encode(fill).join(",") + ")";
+  factor.textContent = "Adjusted · α = " + a.toFixed(2);
+  const adjusted = original.map((color) => composite(color, canvas, a));
+  const [before, after] = [original, adjusted].map((palette, i) => {
+    const { paths, ratio } = figures[i];
+    paths.forEach((path, j) => {
+      path.style.fill = "rgb(" + encode(palette[j]).join(",") + ")";
     });
-    const ratio = contrast(color, canvas);
-    ratios[i].textContent = ratio.toFixed(2) + ":1";
-    return ratio;
+    const value = contrast(palette[0], canvas);
+    ratio.textContent = value.toFixed(2) + ":1";
+    return value;
   });
-  const delta = values[1] - values[0];
-  const change = luminance(output) - luminance(ink);
+  const delta = after - before;
+  const change = luminance(adjusted[0]) - luminance(original[0]);
   const light = Math.abs(change) < 1e-10 ? "unchanged" : change > 0 ? "lighter" : "darker";
   return {
     light,
-    before: values[0],
-    after: values[1],
+    before,
+    after,
     trend: Math.abs(delta) < 1e-10 ? "stays the same" : delta > 0 ? "rises" : "falls",
   };
 }
@@ -1056,12 +1108,11 @@ function render() {
       : a === 0
         ? "Try −1 to move in the opposite direction."
         : a < 1
-          ? "Each adjusted color lies between its background and the source."
+          ? "Each color falls between its source and background."
           : a === 1
-            ? "Move past one to expand the difference from each background."
-            : "The same source moves farther from each background until channels reach their limits.";
-  document.querySelector("#value").value = "α " + a.toFixed(2);
-  const colors = [source, ...panels.map((p) => p.background)];
+            ? "Go past one to move colors away from each background."
+            : "Colors move away from their backgrounds until they clip.";
+  document.querySelector("#value").value = a.toFixed(2);
   for (const input of colors) input.nextElementSibling.textContent = input.value.toUpperCase();
   for (const button of options) {
     const match = colors.every(
@@ -1069,7 +1120,8 @@ function render() {
     );
     button.setAttribute("aria-pressed", String(match));
   }
-  const changes = panels.map((panel) => renderPanel(panel, ink, a));
+  const original = [ink, ...accents];
+  const changes = panels.map((panel) => renderPanel(panel, original, a));
   describe(changes, a);
 }
 
@@ -1079,7 +1131,7 @@ function describe(changes, a) {
     document
       .querySelector("#direction")
       .replaceChildren(
-        "At α = " + a.toFixed(2) + ", the body is " + first.light + " on\\u00a0",
+        "The body is " + first.light + " on\\u00a0",
         swatch(0),
         " and " + second.light + " on\\u00a0",
         swatch(1),
@@ -1089,35 +1141,37 @@ function describe(changes, a) {
   const note = document.querySelector("#note");
   const crossings = changes.filter((item) => item.before < 3 && item.after >= 3);
   if (a === 0) {
-    note.textContent = "At zero, both adjusted logos disappear into the background.";
+    note.textContent = "At zero, both adjusted logos disappear.";
   } else if (a === 1) {
-    note.textContent = "At one, the same source colors appear on both backgrounds.";
+    note.textContent = "At one, both logos use the source colors.";
   } else if (crossings.length === 2) {
-    note.textContent = "Body contrast crosses 3∶1 on both backgrounds.";
+    note.textContent = "Contrast crosses 3∶1 on both backgrounds.";
   } else if (crossings.length === 1 && first.trend === second.trend) {
     const item = crossings[0];
-    note.textContent =
-      "Body contrast passes 3∶1 on the " + (item === first ? "first" : "second") + " background.";
+    note.textContent = "Contrast passes 3∶1 on background " + (item === first ? "1" : "2") + ".";
   } else if (first.trend !== second.trend) {
     note.replaceChildren(
-      "Body contrast " + first.trend + " on\\u00a0",
+      "Contrast " + first.trend + " on\\u00a0",
       swatch(0),
       " and " + second.trend + " on\\u00a0",
       swatch(1),
       ".",
     );
   } else {
-    note.textContent = "Body contrast " + first.trend + " on both backgrounds.";
+    note.textContent = "Contrast " + first.trend + " on both backgrounds.";
   }
 }
 
 function select(name) {
-  [source.value, panels[0].background.value, panels[1].background.value] = examples[name].colors;
+  colors.forEach((input, i) => {
+    input.value = examples[name].colors[i];
+  });
   alpha.value = examples[name].alpha;
   render();
 }
 for (const option of options) option.onclick = () => select(option.dataset.example);
 for (const tick of document.querySelectorAll("[data-alpha]")) {
+  tick.style.setProperty("--position", position(Number(tick.dataset.alpha)));
   tick.onclick = () => {
     alpha.value = tick.dataset.alpha;
     render();

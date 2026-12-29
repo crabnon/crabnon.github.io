@@ -6,7 +6,10 @@ const escape = (value) =>
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll('"', "&quot;");
-const json = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
+export const json = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
+
+export const inlineProfiles = (profiles) =>
+  `<script type="application/json" id="profiles">${json(profiles)}</script>`;
 
 function row({ name, artwork, bio, orcid, links }, index) {
   const id = orcid && "https://orcid.org/" + orcid;
@@ -41,8 +44,7 @@ export function peoplePages(template, profiles) {
       html
         .replace(
           target,
-          () =>
-            `<div id="directory">${rows}</div><script type="application/json" id="profiles">${json(data)}</script>`,
+          () => `<div id="directory">${rows}</div>${inlineProfiles(data)}`,
         )
         .replace(
           "</head>",
