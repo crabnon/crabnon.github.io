@@ -22,14 +22,27 @@
           return options[0];
         }
       }
-      function applyAppearance(mode) {
-        const dark = mode === "Dark" || (mode === "System" && systemDark.matches);
+      const skies = ["Auto", "Dawn", "Day", "Dusk", "Night"];
+      function campusScene(choice) {
+        if (choice !== "Auto") return choice.toLowerCase();
+        const hour = new Date().getHours();
+        if (hour < 5 || hour >= 20) return "night";
+        if (hour < 8) return "dawn";
+        return hour < 17 ? "day" : "dusk";
+      }
+      function applyAppearance(mode, scene) {
+        const dark = document.documentElement.hasAttribute("data-home")
+          ? scene === "night"
+          : mode === "Dark" || (mode === "System" && systemDark.matches);
         document.documentElement.classList.toggle("dark", dark);
         document.querySelector('meta[name="theme-color"]').content =
           dark ? "#191b2f" : "#fffdf8";
       }
       const appearances = ["System", "Light", "Dark"];
-      applyAppearance(preference("crab-appearance", appearances));
+      applyAppearance(
+        preference("crab-appearance", appearances),
+        campusScene(preference("crab-theme", skies)),
+      );
     </script>
     <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
     <link
@@ -58,11 +71,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reordering Lexical Matches Before Rank Fusion","url":"https://crabnon.org/research/re2/"}</script>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-D7o5k96o.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/sky-BGcVv5W3.js">
-    <link rel="modulepreload" crossorigin href="/assets/host-DwWmrKEm.js">
+    <script type="module" crossorigin src="/assets/index-CvZHSNbQ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/sky-X-RUqz4T.js">
+    <link rel="modulepreload" crossorigin href="/assets/host-4yMB8CrU.js">
     <link rel="modulepreload" crossorigin href="/assets/figure-re2-Ca1yogLv.js">
-    <link rel="stylesheet" crossorigin href="/assets/sky-DqS92BsC.css">
+    <link rel="stylesheet" crossorigin href="/assets/sky-CyuV0Kov.css">
     <link rel="stylesheet" crossorigin href="/assets/host-CiO6TeQW.css">
   </head>
   <body>
@@ -81,7 +94,7 @@
             aria-label="Appearance and sky"
           ></button>
           <div id="skies" hidden>
-            <div id="appearance-label">Appearance</div>
+            <div id="appearance-label">Appearance <span>Inner pages</span></div>
             <div role="group" aria-labelledby="appearance-label" id="appearance"></div>
             <div id="sky-label">Campus sky <span>Home page</span></div>
             <div role="group" aria-labelledby="sky-label" id="scenes"></div>
