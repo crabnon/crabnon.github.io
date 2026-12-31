@@ -1,4 +1,4 @@
-import"./sky-DRGpLZee.js";import{t}from"./host-BpLHiJzO.js";import{t as e}from"./figure-re2-BM-Qgvoe.js";t({markup:e,styles:`:root {
+import"./sky-DRGpLZee.js";import{t}from"./host-Bbx21Ncw.js";import{t as e}from"./figure-re2-BM-Qgvoe.js";t({markup:e,styles:`:root {
   color-scheme: light dark;
   --paper: light-dark(#fffdf8, #191b2f);
   --ink: light-dark(#252437, #fff6e7);
@@ -892,7 +892,7 @@ button:hover {
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 16px 65px #16132d26;
-  max-height: min(90dvh, 630px);
+  max-height: min(var(--panel-limit, 90dvh), 630px);
   overscroll-behavior: contain;
 }
 #stage-info::backdrop {
@@ -1392,7 +1392,7 @@ main {
 }
 .inspector {
   width: min(700px, 94%);
-  max-height: min(92dvh, 680px);
+  max-height: min(var(--panel-limit, 92dvh), 680px);
   border: 1px solid var(--line);
   border-radius: 24px;
   padding: 24px;
@@ -1447,7 +1447,7 @@ main {
 @container (max-width:550px) {
   .inspector {
     padding: 18px;
-    max-height: min(88dvh, 490px);
+    max-height: min(var(--panel-limit, 88dvh), 490px);
   }
   .inspector h3 {
     font-size: 20px;
@@ -1804,26 +1804,10 @@ for (const stage of document.querySelectorAll(
           : "A and C each lead one list and finish last in the other. Both score 0.667, ahead of B at 0.500.";
     stageDialog.style.setProperty("--stage", getComputedStyle(stage).color);
     stageDialog.scrollTop = 0;
-    openPanel(stage, stageDialog);
+    stageDialog.showModal();
   };
 }
 
-// An embedded article can be much taller than the visible screen.
-function openPanel(trigger, panel) {
-  panel.showModal();
-  if (window !== window.top) {
-    const { top, height } = trigger.getBoundingClientRect();
-    panel.style.marginBlock = "0";
-    panel.style.top =
-      Math.max(
-        0,
-        Math.min(
-          innerHeight - panel.offsetHeight,
-          top + (height - panel.offsetHeight) / 2,
-        ),
-      ) + "px";
-  }
-}
 for (const panel of document.querySelectorAll("main dialog")) {
   panel.querySelector(".dismiss").onclick = () => panel.close();
   panel.onclick = (event) => {
@@ -1848,7 +1832,7 @@ function selectGenerationView(id) {
 }
 $(".generate").onclick = () => {
   selectGenerationView("ours-prompt");
-  openPanel($(".generate"), $("#prompts"));
+  $("#prompts").showModal();
 };
 for (const tab of document.querySelectorAll("#prompts .switch button")) {
   tab.onclick = () => selectGenerationView(tab.getAttribute("aria-controls"));
