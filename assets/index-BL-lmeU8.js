@@ -1,4 +1,4 @@
-import"./sky-DRGpLZee.js";import{t}from"./host-Bbx21Ncw.js";import{t as e}from"./figure-re2-BM-Qgvoe.js";t({markup:e,styles:`:root {
+import"./sky-DRGpLZee.js";import{t}from"./host-CA328Zt0.js";import{t as e}from"./figure-re2-Ca1yogLv.js";t({markup:e,styles:`:root {
   color-scheme: light dark;
   --paper: light-dark(#fffdf8, #191b2f);
   --ink: light-dark(#252437, #fff6e7);
@@ -884,50 +884,80 @@ button:hover {
     transform: translateY(-4px);
   }
 }
-#stage-info {
-  color: var(--ink);
-  background: var(--paper);
-  width: min(520px, 94%);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: 0 16px 65px #16132d26;
-  max-height: min(var(--panel-limit, 90dvh), 630px);
-  overscroll-behavior: contain;
+.story button,
+.flow > section {
+  scroll-margin-top: 110px;
 }
-#stage-info::backdrop {
-  background: #12162b66;
-  backdrop-filter: blur(4px);
+.story button[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  background: color-mix(in srgb, currentColor 9%, var(--paper));
+}
+.story button[aria-expanded="true"]::before {
+  content: "−" / "";
+}
+.flow > section {
+  position: relative;
+  max-width: 740px;
+  margin: 24px auto 0;
+  padding: clamp(18px, 3cqw, 28px) 0 0;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+.flow > section:focus {
+  outline: none;
 }
 .dismiss {
   position: absolute;
-  right: 8px;
-  top: 8px;
-  font-size: 22px;
+  right: 0;
+  top: clamp(9px, 2cqw, 18px);
   padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+.dismiss:hover {
+  text-decoration: none;
+  color: var(--ink);
+}
+.stage-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24%;
+  column-gap: 24px;
+  align-items: start;
+}
+.stage-content strong {
+  grid-column: 1 / -1;
+  padding-right: 48px;
+  color: var(--stage);
+  font-size: 15px;
 }
 .stage-content svg {
-  display: block;
+  grid-area: 2 / 2 / 5;
+  align-self: center;
   color: var(--stage);
-  margin: 12px auto;
-  max-width: 180px;
+}
+.stage-content h3 {
+  grid-column: 1;
+  font-size: clamp(24px, 3.4cqw, 30px);
+  margin: 10px 0 0;
 }
 .stage-content p {
   font-size: 16px;
   margin: 12px 0 0;
-  text-align: left;
-}
-.stage-content h3 {
-  font-size: 25px;
-}
-.stage-content strong {
-  color: var(--stage);
-  font-size: 15px;
 }
 .stage-content .instance {
-  border-left: 3px solid var(--stage);
-  padding-left: 12px;
+  border-left: 2px solid var(--stage);
+  padding-left: 14px;
   color: var(--ink);
+}
+@container (max-width: 620px) {
+  .stage-content {
+    display: block;
+  }
+  .stage-content svg {
+    display: block;
+    width: 144px;
+    margin: 16px auto;
+  }
 }
 .math-note var {
   font:
@@ -936,15 +966,30 @@ button:hover {
   color: var(--ink);
 }
 .math-note {
-  margin-top: 16px;
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-top: 20px;
   border-radius: 14px;
   background: var(--soft);
-  padding: 12px;
+  padding: clamp(10px, 2cqw, 20px);
 }
 .math-note math {
   font-size: 19px;
   margin: 6px auto;
   color: var(--ink);
+}
+@container (min-width: 680px) {
+  .math-note:has(math + math) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .math-note math {
+    margin-inline: 0;
+  }
+  .math-note p {
+    grid-column: 1 / -1;
+  }
 }
 .math-note p {
   font-size: 14px;
@@ -1002,14 +1047,6 @@ button:hover {
   }
   .flow {
     padding: 0;
-  }
-  #stage-info {
-    padding: 18px;
-  }
-  .stage-content strong {
-    display: block;
-    margin-right: 30px;
-    text-align: left;
   }
 }
 .evidence {
@@ -1390,33 +1427,15 @@ main {
   color: var(--action);
   font-weight: 600;
 }
-.inspector {
-  width: min(700px, 94%);
-  max-height: min(var(--panel-limit, 92dvh), 680px);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 24px;
-  color: var(--ink);
-  background: var(--paper);
-  text-align: left;
-  box-shadow: 0 18px 80px #10132738;
-}
-.inspector[open] {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
 .inspector h3 {
-  font-size: 25px;
-  margin-right: 32px;
-  color: var(--tone);
+  margin-right: 48px;
 }
 .inspector .switch {
-  flex-shrink: 0;
+  max-width: 360px;
+  margin: 18px 0;
 }
-.prompt-body {
-  overflow: auto;
-  overscroll-behavior: contain;
+.inspector .switch button {
+  padding-inline: 5px;
 }
 .inspector h4 {
   font-size: 13px;
@@ -1440,20 +1459,6 @@ main {
   padding: 12px;
   border-radius: 12px;
 }
-.inspector::backdrop {
-  background: #12162b66;
-  backdrop-filter: blur(4px);
-}
-@container (max-width:550px) {
-  .inspector {
-    padding: 18px;
-    max-height: min(var(--panel-limit, 88dvh), 490px);
-  }
-  .inspector h3 {
-    font-size: 20px;
-  }
-}
-
 .matrix thead th.rg {
   text-align: center;
 }
@@ -1766,6 +1771,7 @@ function compare(apply) {
   $("#original").setAttribute("aria-pressed", String(!apply));
   $("#boosted").setAttribute("aria-pressed", String(apply));
   show($("#after"), $("#result"), fusion(order, 50));
+  updateExplanation();
   $("#outcome").innerHTML = apply
     ? "<strong>B wins.</strong> Its Sparse score rises from 5 to 9, overtaking C at 8. B now ranks first in Sparse and second in Dense."
     : "<strong>A and C tie.</strong> Each leads one list. B is still second in both. Apply RE² to see which ranking changes.";
@@ -1784,56 +1790,78 @@ pipeline($("#lists"));
 weightLists();
 compare(true);
 
-const stageDialog = $("#stage-info");
-for (const stage of document.querySelectorAll(
-  ".story [aria-controls=stage-info]",
-)) {
-  stage.onclick = () => {
-    const title = document.createElement("strong");
-    title.textContent = stage.querySelector("span").textContent;
-    $(".stage-content").replaceChildren(
-      title,
-      stage.querySelector("svg").cloneNode(true),
-      stage.nextElementSibling.content.cloneNode(true),
-    );
-    const explanation = stageDialog.querySelector(".explain");
-    if (explanation)
-      explanation.textContent =
-        $(".flow").dataset.applied === "true"
-          ? "B is second in Dense and first in Sparse. It wins with 0.750, ahead of A at 0.667 and C at 0.417."
-          : "A and C each lead one list and finish last in the other. Both score 0.667, ahead of B at 0.500.";
-    stageDialog.style.setProperty("--stage", getComputedStyle(stage).color);
-    stageDialog.scrollTop = 0;
-    stageDialog.showModal();
-  };
+function updateExplanation() {
+  const explanation = $("#stage-info .explain");
+  if (explanation)
+    explanation.textContent =
+      $(".flow").dataset.applied === "true"
+        ? "B is second in Dense and first in Sparse. It wins with 0.750, ahead of A at 0.667 and C at 0.417."
+        : "A and C each lead one list and finish last in the other. Both score 0.667, ahead of B at 0.500.";
 }
 
-for (const panel of document.querySelectorAll("main dialog")) {
-  panel.querySelector(".dismiss").onclick = () => panel.close();
-  panel.onclick = (event) => {
-    if (event.target !== panel) return;
-    const box = panel.getBoundingClientRect();
-    if (
-      event.clientX < box.left ||
-      event.clientX > box.right ||
-      event.clientY < box.top ||
-      event.clientY > box.bottom
-    )
-      panel.close();
+function reveal(element) {
+  element.focus({ preventScroll: true });
+  if (window !== parent) {
+    element.dispatchEvent(new Event("demo:reveal", { bubbles: true }));
+    return;
+  }
+  element.scrollIntoView({
+    block: "start",
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "instant"
+      : "smooth",
+  });
+}
+
+let active;
+function collapse(restore = true) {
+  if (!active) return;
+  active.setAttribute("aria-expanded", "false");
+  document.getElementById(active.getAttribute("aria-controls")).hidden = true;
+  if (restore) reveal(active);
+  active = null;
+}
+
+for (const stage of document.querySelectorAll(".story button")) {
+  stage.onclick = () => {
+    if (stage === active) return collapse(false);
+    collapse(false);
+    active = stage;
+    stage.setAttribute("aria-expanded", "true");
+    const panel = document.getElementById(stage.getAttribute("aria-controls"));
+    if (panel.id === "prompts") {
+      selectGenerationView("ours-prompt");
+    } else {
+      const title = document.createElement("strong");
+      title.textContent = stage.querySelector("span").textContent;
+      $(".stage-content").replaceChildren(
+        title,
+        stage.querySelector("svg").cloneNode(true),
+        stage.nextElementSibling.content.cloneNode(true),
+      );
+      panel.style.setProperty("--stage", getComputedStyle(stage).color);
+      updateExplanation();
+    }
+    panel.hidden = false;
+    reveal(panel);
   };
 }
+for (const close of document.querySelectorAll(".flow .dismiss"))
+  close.onclick = () => collapse();
+$(".flow").addEventListener("keydown", (event) => {
+  if (event.key === "Escape") collapse();
+});
+$(".full-method").addEventListener("toggle", (event) => {
+  if (!event.target.open) collapse(false);
+});
+
 function selectGenerationView(id) {
   for (const tab of document.querySelectorAll("#prompts .switch button")) {
     const panel = tab.getAttribute("aria-controls");
     tab.setAttribute("aria-pressed", String(panel === id));
     document.getElementById(panel).hidden = panel !== id;
   }
-  $(".prompt-body").scrollTop = 0;
 }
-$(".generate").onclick = () => {
-  selectGenerationView("ours-prompt");
-  $("#prompts").showModal();
-};
 for (const tab of document.querySelectorAll("#prompts .switch button")) {
   tab.onclick = () => selectGenerationView(tab.getAttribute("aria-controls"));
 }
