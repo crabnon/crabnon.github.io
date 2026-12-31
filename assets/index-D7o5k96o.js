@@ -1,4 +1,4 @@
-import"./sky-DRGpLZee.js";import{t}from"./host-CA328Zt0.js";import{t as e}from"./figure-re2-Ca1yogLv.js";t({markup:e,styles:`:root {
+import"./sky-BGcVv5W3.js";import{t}from"./host-DwWmrKEm.js";import{t as e}from"./figure-re2-Ca1yogLv.js";t({markup:e,styles:`:root {
   color-scheme: light dark;
   --paper: light-dark(#fffdf8, #191b2f);
   --ink: light-dark(#252437, #fff6e7);
