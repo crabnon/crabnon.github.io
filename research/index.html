@@ -12,31 +12,26 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fffdf8" />
     <script>
-      // Resolve the canvas color before stylesheets or deferred modules can paint.
-      function crabLighting(choice) {
-        if (!choice) {
-          let saved;
-          try {
-            saved = localStorage.getItem("crab-theme");
-          } catch {}
-          choice = ["Dawn", "Day", "Dusk", "Night"].find(
-            (name) => name.toLowerCase() === saved,
-          ) ?? "Auto";
+      // Apply the reading theme before the first paint, independently of the sky.
+      const systemDark = matchMedia("(prefers-color-scheme: dark)");
+      function preference(key, options) {
+        try {
+          const saved = localStorage.getItem(key);
+          return options.find(name => name.toLowerCase() === saved) ?? options[0];
+        } catch {
+          return options[0];
         }
-        const hour = new Date().getHours();
-        const scene = choice !== "Auto" ? choice.toLowerCase()
-          : hour < 5 || hour >= 20 ? "night"
-          : hour < 8 ? "dawn"
-          : hour < 17 ? "day"
-          : "dusk";
-        return { choice, scene };
       }
-      if (crabLighting().scene === "night") {
-        document.documentElement.classList.add("night");
-        document.querySelector('meta[name="theme-color"]').content = "#191b2f";
+      function applyAppearance(mode) {
+        const dark = mode === "Dark" || (mode === "System" && systemDark.matches);
+        document.documentElement.classList.toggle("dark", dark);
+        document.querySelector('meta[name="theme-color"]').content =
+          dark ? "#191b2f" : "#fffdf8";
       }
+      const appearances = ["System", "Light", "Dark"];
+      applyAppearance(preference("crab-appearance", appearances));
     </script>
-    <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.night{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
+    <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
     <link
       rel="preload"
       href="/newsreader.woff2"
@@ -63,10 +58,11 @@
     <meta name="twitter:card" content="summary_large_image">
     
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-D8VdL2ri.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/sky-DRGpLZee.js">
+    <script type="module" crossorigin src="/assets/index-khptUFDR.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/sky-BGcVv5W3.js">
     <link rel="modulepreload" crossorigin href="/assets/papers-K2t-O5A_.js">
-    <link rel="stylesheet" crossorigin href="/assets/style-CxC4Qypn.css">
+    <link rel="stylesheet" crossorigin href="/assets/sky-DqS92BsC.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-DwPIYazT.css">
   </head>
   <body>
     <header>
@@ -81,9 +77,14 @@
             id="theme"
             aria-expanded="false"
             aria-controls="skies"
-            aria-label="Choose lighting"
+            aria-label="Appearance and sky"
           ></button>
-          <div id="skies" role="group" aria-label="Lighting" hidden></div>
+          <div id="skies" hidden>
+            <div id="appearance-label">Appearance</div>
+            <div role="group" aria-labelledby="appearance-label" id="appearance"></div>
+            <div id="sky-label">Campus sky <span>Home page</span></div>
+            <div role="group" aria-labelledby="sky-label" id="scenes"></div>
+          </div>
         </div>
       </nav>
     </header>
