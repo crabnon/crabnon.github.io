@@ -54,9 +54,27 @@ output {
 input[type="range"] {
   touch-action: pan-y;
 }
+
+/* Avoid a nested scrollbar between layout and the host's resize.
+   At the host height limit, keep excess content reachable. */
+@media (height < 16384px) {
+  html {
+    overflow: clip;
+  }
+}
 `,s=`(() => {
+  const dialogs = document.querySelectorAll("dialog");
   window.addEventListener("message", ({ source, data }) => {
-    if (source !== parent || data?.type !== "demo:theme") return;
+    if (source !== parent) return;
+    if (data?.type === "demo:viewport") {
+      const height = Math.max(0, innerHeight - data.top - data.bottom - 24);
+      for (const { style } of dialogs) {
+        style.insetBlock = data.top + "px " + data.bottom + "px";
+        style.setProperty("--panel-limit", height + "px");
+      }
+      return;
+    }
+    if (data?.type !== "demo:theme") return;
     if (data.theme === "light" || data.theme === "dark")
       document.documentElement.dataset.theme = data.theme;
   });
@@ -85,7 +103,7 @@ input[type="range"] {
     new ResizeObserver(report).observe(document.body);
   });
 })();
-`;function c({markup:e,styles:n,script:r}){a();let i=document.querySelector(`iframe[data-demo]`);i.title=`${document.querySelector(`.heading h1`).textContent.trim()} · Interactive figure`;let c=document.documentElement,l=()=>c.classList.contains(`night`)?`dark`:`light`,u=()=>i.contentWindow?.postMessage({type:`demo:theme`,theme:l()},`*`),d=document.querySelector(`[data-demo-status]`),f=function(e){let t=document.querySelector(`header`),n=document.createElement(`nav`);n.className=`contents`,n.setAttribute(`aria-label`,`Article sections`);let r=[],i=-1;function a(){let t=innerHeight*.3-e.getBoundingClientRect().top,a=0;r.forEach(({top:e},n)=>{e<=t&&(a=n)}),scrollY+innerHeight>=document.documentElement.scrollHeight-2&&(a=r.length-1),a!==i&&(n.children[i]?.removeAttribute(`aria-current`),n.children[a].setAttribute(`aria-current`,`location`),i=a)}return i=>{!Array.isArray(i)||i.length<2||i.length>12||!i.every(e=>typeof e?.label==`string`&&e.label.length<=48&&Number.isFinite(e.top)&&e.top>=0&&e.top<=16384)||n.isConnected&&i.length!==r.length||(r=i,n.isConnected||(r.forEach(({label:i},a)=>{let o=document.createElement(`button`);o.textContent=i,o.onclick=()=>window.scrollBy(0,e.getBoundingClientRect().top+r[a].top-t.offsetHeight-12),n.append(o)}),e.before(n),window.addEventListener(`scroll`,a,{passive:!0}),window.addEventListener(`resize`,a)),a())}}(i),p=setTimeout(()=>{i.hasAttribute(`data-ready`)||(d.textContent=`The figure could not load. Reload the page to try again.`,i.hidden=!0,i.removeAttribute(`aria-busy`))},1e4);window.addEventListener(`message`,({source:e,data:n})=>{if(e!==i.contentWindow)return;if(n?.type===`demo:interact`)return t();if(n?.type!==`demo:height`||!Number.isFinite(n.height))return;clearTimeout(p);let r=String(Math.max(120,Math.min(16384,Math.ceil(n.height))));i.height!==r&&(i.height=r),i.hidden=!1,i.dataset.ready=``,i.removeAttribute(`aria-busy`),d.textContent=``,f(n.sections)}),new MutationObserver(u).observe(c,{attributes:!0,attributeFilter:[`class`]}),i.onload=u,i.srcdoc=`<!doctype html><html lang="en" data-theme="${l()}"><head>
+`;function c({markup:e,styles:n,script:r}){a();let i=document.querySelector(`iframe[data-demo]`);i.title=`${document.querySelector(`.heading h1`).textContent.trim()} · Interactive figure`;let c=document.documentElement,l=()=>c.classList.contains(`night`)?`dark`:`light`,u=()=>i.contentWindow?.postMessage({type:`demo:theme`,theme:l()},`*`),d=document.querySelector(`[data-demo-status]`),f=function(e){let t=document.querySelector(`header`),n=document.createElement(`nav`);n.className=`contents`,n.setAttribute(`aria-label`,`Article sections`);let r=[],i=-1;function a(){let t=innerHeight*.3-e.getBoundingClientRect().top,a=0;r.forEach(({top:e},n)=>{e<=t&&(a=n)}),scrollY+innerHeight>=document.documentElement.scrollHeight-2&&(a=r.length-1),a!==i&&(n.children[i]?.removeAttribute(`aria-current`),n.children[a].setAttribute(`aria-current`,`location`),i=a)}return i=>{!Array.isArray(i)||i.length<2||i.length>12||!i.every(e=>typeof e?.label==`string`&&e.label.length<=48&&Number.isFinite(e.top)&&e.top>=0&&e.top<=16384)||n.isConnected&&i.length!==r.length||(r=i,n.isConnected||(r.forEach(({label:i},a)=>{let o=document.createElement(`button`);o.textContent=i,o.onclick=()=>window.scrollBy(0,e.getBoundingClientRect().top+r[a].top-t.offsetHeight-12),n.append(o)}),e.before(n),window.addEventListener(`scroll`,a,{passive:!0}),window.addEventListener(`resize`,a)),a())}}(i),p=e.includes(`<dialog`),m=document.querySelector(`header`);function h(){if(!p)return;let e=i.getBoundingClientRect();i.contentWindow?.postMessage({type:`demo:viewport`,top:Math.max(0,m.offsetHeight-e.top),bottom:Math.max(0,e.bottom-innerHeight)},`*`)}p&&(window.addEventListener(`scroll`,h,{passive:!0}),window.addEventListener(`resize`,h));let g=setTimeout(()=>{i.hasAttribute(`data-ready`)||(d.textContent=`The figure could not load. Reload the page to try again.`,i.hidden=!0,i.removeAttribute(`aria-busy`))},1e4);window.addEventListener(`message`,({source:e,data:n})=>{if(e!==i.contentWindow)return;if(n?.type===`demo:interact`)return t();if(n?.type!==`demo:height`||!Number.isFinite(n.height))return;clearTimeout(g);let r=String(Math.max(120,Math.min(16384,Math.ceil(n.height))));i.height!==r&&(i.height=r),i.hidden=!1,i.dataset.ready=``,i.removeAttribute(`aria-busy`),d.textContent=``,f(n.sections),h()}),new MutationObserver(u).observe(c,{attributes:!0,attributeFilter:[`class`]}),i.onload=u,i.srcdoc=`<!doctype html><html lang="en" data-theme="${l()}"><head>
     <meta charset="utf-8">
     <title>Interactive figure</title>
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src ${location.origin}/newsreader.woff2; img-src data:; base-uri 'none'; form-action 'none'">
