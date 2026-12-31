@@ -65,8 +65,11 @@ for (const folder of readdirSync("research", { withFileTypes: true })) {
   );
   if (!data) continue;
   const paper = JSON.parse(data[1]);
-  if (paper["@type"] !== "ScholarlyArticle") continue;
-  const byline = paper.author.map((a) => a.name).join("\u00a0· ");
+  if (!["ScholarlyArticle", "WebPage"].includes(paper["@type"])) continue;
+  const byline =
+    paper["@type"] === "WebPage"
+      ? "Interactive demo"
+      : paper.author.map((a) => a.name).join("\u00a0· ");
   const images = figures.get(folder.name);
   const figure = images
     ? `<section>${images.map(({ path, type }) => image(readFileSync(path), type)).join("")}</section>`

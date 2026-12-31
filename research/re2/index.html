@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--!
+            0   ∞   1
+             \     /
+           =( o   o )=
+             /     \
+      From zero and one, infinity.
+    -->
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fffdf8" />
+    <script>
+      // Resolve the canvas color before stylesheets or deferred modules can paint.
+      function crabLighting(choice) {
+        if (!choice) {
+          let saved;
+          try {
+            saved = localStorage.getItem("crab-theme");
+          } catch {}
+          choice = ["Dawn", "Day", "Dusk", "Night"].find(
+            (name) => name.toLowerCase() === saved,
+          ) ?? "Auto";
+        }
+        const hour = new Date().getHours();
+        const scene = choice !== "Auto" ? choice.toLowerCase()
+          : hour < 5 || hour >= 20 ? "night"
+          : hour < 8 ? "dawn"
+          : hour < 17 ? "day"
+          : "dusk";
+        return { choice, scene };
+      }
+      if (crabLighting().scene === "night") {
+        document.documentElement.classList.add("night");
+        document.querySelector('meta[name="theme-color"]').content = "#191b2f";
+      }
+    </script>
+    <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only;--paper:#fffdf8;--ink:#252437;background:var(--paper);color:var(--ink)}html.night{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark only;--paper:#191b2f;--ink:#fff6e7}</style>
+    <link
+      rel="preload"
+      href="/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Reordering Lexical Matches Before Rank Fusion · Crab Canon</title>
+    <meta name="description" content="RE² uses Dense score gaps to reorder Sparse matches before rank fusion.">
+    <link rel="canonical" href="https://crabnon.org/research/re2/">
+    <link rel="alternate" type="application/rss+xml" title="Crab Canon · Research" href="/feed.xml">
+    <meta property="og:title" content="Reordering Lexical Matches Before Rank Fusion · Crab Canon">
+    <meta property="og:description" content="RE² uses Dense score gaps to reorder Sparse matches before rank fusion.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://crabnon.org/research/re2/">
+    <meta property="og:image" content="https://crabnon.org/research/re2/share.png">
+    <meta property="og:image:alt" content="Reordering Lexical Matches Before Rank Fusion">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:image" content="https://crabnon.org/research/re2/share.png">
+    <meta name="twitter:image:alt" content="Reordering Lexical Matches Before Rank Fusion">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reordering Lexical Matches Before Rank Fusion","url":"https://crabnon.org/research/re2/"}</script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" crossorigin src="/assets/index-BFwwFkdO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/sky-DRGpLZee.js">
+    <link rel="modulepreload" crossorigin href="/assets/access-CzGNkOTY.js">
+    <link rel="modulepreload" crossorigin href="/assets/papers-K2t-O5A_.js">
+    <link rel="modulepreload" crossorigin href="/assets/card-Cj13jeaT.js">
+    <link rel="modulepreload" crossorigin href="/assets/host-BpLHiJzO.js">
+    <link rel="modulepreload" crossorigin href="/assets/figure-re2-BM-Qgvoe.js">
+    <link rel="stylesheet" crossorigin href="/assets/style-CxC4Qypn.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Crab Canon home"><span class="wordmark"><span>C</span>rab <span>C</span>anon</span></a>
+      <nav aria-label="Main">
+        <a href="/research/" aria-current="location">Research</a>
+        <a href="/people/">People</a>
+        <a href="/about/">About</a>
+        <a class="external" href="https://github.com/crabnon">GitHub</a>
+        <div class="sky">
+          <button
+            id="theme"
+            aria-expanded="false"
+            aria-controls="skies"
+            aria-label="Choose lighting"
+          ></button>
+          <div id="skies" role="group" aria-label="Lighting" hidden></div>
+        </div>
+      </nav>
+    </header>
+    <main class="demo">
+  <div class="heading">
+    <div>
+      <h1>Reordering Lexical Matches Before Rank Fusion</h1>
+      <p class="intro">RE² uses Dense score gaps to reorder Sparse matches before rank fusion.</p>
+    </div>
+    
+  </div>
+  <iframe
+    data-demo
+    title="Interactive figure"
+    sandbox="allow-scripts"
+    referrerpolicy="no-referrer"
+    aria-busy="true"
+    height="600"
+  ></iframe>
+  <p data-demo-status role="status"></p>
+  <noscript>Enable JavaScript to use the interactive figure.</noscript>
+  <div class="credit">
+    
+    <div class="paper-links" role="group" aria-label="Publication resources">
+      <button type="button" disabled data-icon="code" title="Not yet public" aria-label="Code, not yet public">Code</button><button type="button" disabled data-icon="paper" title="Not yet public" aria-label="Paper, not yet public">Paper</button>
+      <button type="button" disabled data-icon="copy" title="Not yet public" aria-label="Cite, not yet public">Cite</button>
+    </div>
+    
+    
+  </div>
+</main>
+<footer class="wrap">
+  <a data-icon="back" href="/research/">Research</a>
+  <span class="copyright">© Crab Canon</span>
+</footer>
+  </body>
+</html>

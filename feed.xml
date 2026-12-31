@@ -6,6 +6,13 @@
   <description>Research in computing.</description>
   <atom:link href="https://crabnon.org/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <guid isPermaLink="false">https://crabnon.org/research/re2/</guid>
+    <title>Reordering Lexical Matches Before Rank Fusion</title>
+    <link>https://crabnon.org/research/re2/</link>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+    <description>&lt;p&gt;RE² uses Dense score gaps to reorder Sparse matches before rank fusion.&lt;/p&gt;&lt;a href=&quot;https://crabnon.org/research/re2/&quot;&gt;Demo&lt;/a&gt;</description>
+  </item>
+  <item>
     <guid isPermaLink="false">https://crabnon.org/research/onjo/</guid>
     <title>Opacity Is Not Just Opacity</title>
     <link>https://crabnon.org/research/opacity-is-not-just-opacity/</link>
