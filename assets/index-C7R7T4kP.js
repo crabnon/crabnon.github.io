@@ -1,4 +1,4 @@
-import"./sky-Bag4Mxxw.js";import{t}from"./host-CEVrQPNb.js";import{t as e}from"./figure-re2-Ca1yogLv.js";t({markup:e,styles:`:root {
+import"./sky-Bag4Mxxw.js";import{t}from"./host-CEVrQPNb.js";import{t as e}from"./figure-re2-moLUJrMR.js";t({markup:e,styles:`:root {
   color-scheme: light dark;
   --paper: light-dark(#fffdf8, #191b2f);
   --ink: light-dark(#252437, #fff6e7);
@@ -589,6 +589,28 @@ details p {
 .experiment {
   --b: var(--good);
   --tint: color-mix(in srgb, var(--good) 6%, var(--paper));
+}
+.experiment h2 span {
+  display: inline-block;
+}
+.experiment h2 em {
+  margin-right: 0.08em;
+  white-space: nowrap;
+  color: var(--action);
+}
+.experiment h2 span:last-child em {
+  color: var(--good);
+}
+.experiment h2 svg {
+  width: 0.82em;
+  height: 0.82em;
+  margin-right: 0.12em;
+  vertical-align: -0.06em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .experiment input {
   accent-color: var(--winner);
